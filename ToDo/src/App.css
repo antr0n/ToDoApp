@@ -1,0 +1,135 @@
+#root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  display: flex;
+}
+
+.app {
+  flex: 1;
+  background-color: var(--bg-secondary);
+  padding: 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+  text-align: center;
+  color: var(--text-primary);
+  margin-bottom: 2rem;
+  font-size: 2.5rem;
+}
+
+.todo-form {
+  display: flex;
+  gap: 1rem;
+  margin: 2rem auto;
+  max-width: 800px;
+}
+
+.todo-form input {
+  flex: 1;
+  padding: 1rem;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.todo-form input:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 2px rgba(124, 92, 255, 0.2);
+}
+
+.todo-form button {
+  padding: 0.75rem 1.5rem;
+  font-size: 1.1rem;
+  background-color: var(--accent-primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.todo-form button:hover {
+  background-color: var(--accent-hover);
+}
+
+.todo-form button:hover {
+  background-color: #535bf2;
+}
+
+.todo-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 2rem;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg-elevated);
+  transition: all 0.2s;
+  cursor: grab;
+}
+
+.todo-item.dragging {
+  opacity: 0.5;
+  cursor: grabbing;
+}
+
+.todo-item.dragover {
+  border-top: 2px solid var(--accent-primary);
+}
+
+.drag-handle {
+  color: var(--text-secondary);
+  cursor: grab;
+  padding: 0 0.5rem;
+  user-select: none;
+}
+
+.todo-item:hover {
+  background-color: var(--bg-secondary);
+}
+
+.todo-item input[type="checkbox"] {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.todo-item span {
+  flex: 1;
+}
+
+.todo-item.completed span {
+  text-decoration: line-through;
+  color: var(--text-secondary);
+}
+
+.todo-item button {
+  padding: 0.4rem 0.8rem;
+  background-color: var(--delete-button);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.todo-item button:hover {
+  background-color: var(--delete-button-hover);
+}
